@@ -25,7 +25,8 @@ can serve files. It contains none of the games.
 - `shared.js` reads disk images, unpacks files and writes floppy images and zips
 - `holiday-lemmings/`, `lemmings/`, `lemmings2/` and `simcity/` make each game.
   `launcher.js` and `patches.js` in those are the new Atari code that goes into
-  it. `holiday-lemmings/menu.js` redraws the Amiga's menus at the ST's size
+  it. `holiday-lemmings/menu.js` redraws the Amiga's menus at the ST's size,
+  and `holiday-lemmings/music.js` arranges its tunes for the ST's sound chip
 - `images/` has the parts of a GEM window and its icons
 - `fonts/` has its lettering, the ST's own system font, made from
   [Atarist](https://github.com/ntwk/atarist-font) by ntwk, and that font's BSD

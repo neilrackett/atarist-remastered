@@ -3,7 +3,7 @@
 (() => {
 	"use strict";
 
-	const { DiskError, ascii, toBytes, view, crc32, stamp, readIpf, weave, unpack, games, data, lemmings, holidayLemmingsMenu } = Remastered;
+	const { DiskError, ascii, toBytes, view, crc32, stamp, readIpf, weave, unpack, games, data, lemmings, holidayLemmingsMenu, holidayLemmingsMusic } = Remastered;
 
 	const SECTOR = 512, SECTORS = 11, DISK = 160 * SECTORS * SECTOR;
 
@@ -70,6 +70,14 @@
 
 	function pack(b) {
 		const size = b.length, at = p => b[size - 1 - p];
+		// The last place before each that starts with the same two bytes
+		const before = new Int32Array(size), last = new Int32Array(0x10000).fill(-1);
+		for (let p = 0; p < size - 1; p++) {
+			const pair = at(p) << 8 | at(p + 1);
+			before[p] = last[pair];
+			last[pair] = p;
+		}
+
 		const best = new Array(size + 1);
 		best[size] = { cost: 0 };
 		for (let p = size - 1; p >= 0; p--) {
@@ -78,10 +86,18 @@
 				cost += best[p + n].cost;
 				if (cost < choice.cost) choice = { n, cost, fields };
 			};
-			for (let n = 1; n <= Math.min(8, size - p); n++) option(n, 5 + 8 * n, [[0, 2], [n - 1, 3]]);
-			for (let n = 9; n <= Math.min(264, size - p); n++) option(n, 11 + 8 * n, [[7, 3], [n - 9, 8]]);
+			// How many bytes to keep as they are
+			const cheapest = (from, to) => {
+				let n = from;
+				for (let m = from + 1; m <= Math.min(to, size - p); m++) if (best[p + m].cost + 8 * m < best[p + n].cost + 8 * n) n = m;
+				return n;
+			};
+			const few = cheapest(1, 8), many = cheapest(9, 264);
+			option(few, 5 + 8 * few, [[0, 2], [few - 1, 3]]);
+			if (p + many <= size) option(many, 11 + 8 * many, [[7, 3], [many - 9, 8]]);
 			const longest = Math.min(256, size - p);
-			for (let offset = 1, most = 1; offset < 4096 && offset <= p && most < longest; offset++) {
+			for (let from = before[p], most = 1; from >= 0 && p - from < 4096 && most < longest; from = before[from]) {
+				const offset = p - from;
 				// Only a longer match than the last is any use
 				if (at(p + most) !== at(p + most - offset)) continue;
 				let n = 0;
@@ -151,19 +167,19 @@
 	const SANTAS = 29040;
 	const RELEASES = [
 		{
-			slot: "xmas1991", year: 1991, title: "Xmas Lemmings", program: "demo", levels: 1, scenery: [1, 3], crc: 0x722f5cb9,
+			slot: "xmas1991", year: 1991, title: "Xmas Lemmings", program: "demo", levels: 1, scenery: [1, 3], tunes: ["rudi"], crc: 0xa9627fe0,
 			packed: { end: 0xe0dd, first: 0x98, steps: 13682 }, santas: 0x1abbc,
 		},
 		{
-			slot: "xmas1992", year: 1992, title: "Xmas Lemmings", program: "demo", levels: 1, scenery: [3], crc: 0xc0eb9d11,
+			slot: "xmas1992", year: 1992, title: "Xmas Lemmings", program: "demo", levels: 1, scenery: [3], tunes: ["rudi", "jb", "kw"], crc: 0x74f3c418,
 			packed: { end: 0xe29b, first: 0xa0, steps: 13693 }, santas: 0x1abe4,
 		},
 		{
-			slot: "holiday1993", year: 1993, title: "Holiday Lemmings 1993", program: "holidaylemmings", levels: 8, scenery: [3], crc: 0xc76dcd76,
+			slot: "holiday1993", year: 1993, title: "Holiday Lemmings 1993", program: "holidaylemmings", levels: 8, scenery: [3], tunes: ["rudi", "jb", "kw"], crc: 0xd29c8eb0,
 			ranks: ["Flurry", "Blizzard"], santas: 0x1ae60,
 		},
 		{
-			slot: "holiday1994", year: 1994, title: "Holiday Lemmings 1994", program: "holidaylemmings1994", levels: 16, scenery: [3], crc: 0xbf30f272,
+			slot: "holiday1994", year: 1994, title: "Holiday Lemmings 1994", program: "holidaylemmings1994", levels: 16, scenery: [3], tunes: ["tune1", "tune2", "tune3"], crc: 0x75c2ef34,
 			ranks: ["Frost", "Hail", "Flurry", "Blizzard"], santas: 0x1a5b0,
 		},
 	];
@@ -180,7 +196,7 @@
 		for (const release of RELEASES) {
 			if (!all.has(release.program)) continue;
 			looksLike ??= release.title;
-			const names = [release.program, "icons", "leveldata", "basicfx", ...sceneryOf(release), ...levelsOf(release)];
+			const names = [release.program, "icons", "leveldata", "basicfx", ...sceneryOf(release), ...levelsOf(release), ...release.tunes];
 			if (!names.every(name => all.has(name))) continue;
 			const files = new Map(names.map(name => [name, all.get(name)()]));
 			let crc = 0;
@@ -191,17 +207,17 @@
 		return null;
 	}
 
-	const CODE_CRC = 0xe759bcca, BOOT_CRC = 0x4c9111c2;
-	const ST_FILES = [
-		"BOOT", "PSYGDMA.IMG", "CODE", "ODDTABLE", "ENDPIC.IMG", "ENDSAMPL.E", "CANCAN", "DOGGIE", "LEMMING1", "LEMMING2", "LEMMING3",
-		"MOUNTAIN", "TENLEM", "TIM1", "TIM2", "TIM3", "TIM4", "TIM5", "TIM6", "TIM7", "TIM8", "TIM9", "TIM10",
-	];
+	const ST_FILES = ["BOOT", "PSYGDMA.IMG", "CODE", "ODDTABLE", "ENDPIC.IMG", "ENDSAMPL.E"];
+	// The ST's tunes all have the same player in them: we take it from this one
+	const TUNE = "CANCAN";
+	// What we change or take apart, so it has to be what we expect
+	const ST_CRCS = { CODE: 0xe759bcca, BOOT: 0x4c9111c2, [TUNE]: 0xf807c9d4 };
 
 	function identifySt(all) {
 		const found = lemmings.identifySt(all);
 		if (!found) return null;
 		const { files } = found;
-		if (![...ST_FILES, "LEVELDAT.A"].every(name => files.has(name)) || crc32(files.get("CODE").data) !== CODE_CRC || crc32(files.get("BOOT").data) !== BOOT_CRC) {
+		if (![...ST_FILES, "LEVELDAT.A", ...Object.keys(ST_CRCS)].every(name => files.has(name)) || Object.entries(ST_CRCS).some(([name, crc]) => crc32(files.get(name).data) !== crc)) {
 			throw new DiskError("The game on this disk has been changed, and the new levels only fit the original.");
 		}
 		return { slot: "st", files, crack: found.crack };
@@ -235,13 +251,15 @@
 		const lines = [];
 		let at = text.indexOf("Incorrect Code") + 23;
 		do lines.push(text.slice(at, at += 40).trim()); while (text.slice(at + 1, at += 4) === "\xff(\0");
-		const music = "ST Music - Justin Scharvona";
-		lines.splice(lines.findIndex(line => line.endsWith("music by")), 2, music);
 		if (mixed) {
 			const { years, holiday } = mixed;
 			const levels = years.map(year => `4 Xmas Lemmings levels from ${year}`);
 			if (holiday) lines.splice(lines.findIndex(line => line.startsWith("We accept")), 0, ...levels, "Found in Xmas");
-			else lines.splice(lines.findIndex(line => line.startsWith("Copyright")) + 1, Infinity, "Featuring", ...levels, music, "A happy Christmas from all at DMA");
+			else {
+				const music = lines.findIndex(line => line.endsWith("music by"));
+				const credit = lines.slice(music, music + 2);
+				lines.splice(lines.findIndex(line => line.startsWith("Copyright")) + 1, Infinity, "Featuring", ...levels, ...credit, "A happy Christmas from all at DMA");
+			}
 		}
 		return toBytes(lines.map(line => centre(line, LINE) + "\0").join("") + "\xff\xff");
 	}
@@ -279,7 +297,7 @@
 		};
 	}
 
-	function makeHoliday({ menu, program, text, santas, ranks, perRank, total, mixed }) {
+	function makeHoliday({ menu, program, text, santas, ranks, perRank, total, tunes, mixed }) {
 		const { put, point, copy, finish } = makePatches();
 		const { music, rank } = menu.at, { top, middle, bottom, left } = menu.clicks;
 
@@ -320,6 +338,10 @@
 		// An access code for a level there isn't is an incorrect one
 		put(0x4116, words(0xb27c, total, 0x6400, 0x00e0, 0x51ed, 0x0018, 0x4e71, 0x4e71, 0x4e71));
 
+		// The tunes, which the levels take in turn
+		tunes.forEach((name, i) => put(0x16e54 + 12 * i, toBytes(name.padEnd(12, "\0"))));
+		put(0x4890, words(tunes.length));
+
 		copy(0x1af30, program.subarray(santas, santas + SANTAS));
 		return finish();
 	}
@@ -333,6 +355,7 @@
 		const program = release.packed ? explode(original, release.packed) : original;
 		const levels = used.flatMap(disk => levelsOf(disk.release).map(name => disk.files.get(name)));
 		const total = 4 * levels.length;
+		const tunes = new Map([holiday1994, holiday1993, ...xmas].filter(Boolean).flatMap(disk => disk.release.tunes.map(name => [name, disk.files.get(name)])));
 
 		const menu = holidayLemmingsMenu.make({
 			holiday: holiday && unpack(holiday.files.get("icons")), ranks: holidayRanks.length, xmas: xmas.length && unpack(xmas[0].files.get("icons")),
@@ -340,14 +363,16 @@
 		const years = xmas.map(disk => disk.release.year);
 		const mixed = used.length > 1 && { years, holiday };
 		const text = ascii(program), codes = text.indexOf("BasicFX") - 10;
-		const patches = makeHoliday({ menu, program, text, santas: release.santas, ranks, perRank: holiday ? 16 : total, total, mixed });
+		const patches = makeHoliday({ menu, program, text, santas: release.santas, ranks, perRank: holiday ? 16 : total, total, tunes: [...tunes.keys()], mixed });
 
+		const player = unpack(st.files.get(TUNE).data);
 		const ours = new Map([
 			["LEMMINGS.PRG", lemmings.makeLauncher(data.holidayLemmings, st.crack)],
 			["HOLIDAY.DAT", patches],
 			["SAMPLES.DAT", lemmings.makeSamples({ BasicFX: lemmings.readSounds(main.files.get("basicfx")) })],
 			["LEVELDAT.A", makeLevelData(main.files.get("leveldata"), st.files.get("LEVELDAT.A").data, program.subarray(codes, codes + 10), total)],
 			...levels.map((bytes, n) => [level(n).toUpperCase(), bytes]),
+			...Array.from(tunes, ([name, bytes]) => [name.toUpperCase(), pack(holidayLemmingsMusic.convert(name, unpack(bytes), player))]),
 		]);
 		for (const disk of used) {
 			for (const name of sceneryOf(disk.release)) ours.set(name.toUpperCase(), disk.files.get(name));
