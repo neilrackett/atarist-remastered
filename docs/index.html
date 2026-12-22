@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<!-- Copyright (C) 2026 Neil Rackett -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; font-src 'self' file:; connect-src https://eu.i.posthog.com; form-action 'none'; base-uri 'none'">
+<title>Atari ST Remastered, by Neil Rackett</title>
+<meta name="description" content="Remaster Atari ST versions of Lemmings and Lemmings 2 in your browser, from your own disks.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Atari ST Remastered">
+<meta property="og:title" content="Atari ST Remastered, by Neil Rackett">
+<meta property="og:description" content="Remaster Atari ST versions of Lemmings and Lemmings 2 in your browser, from your own disks.">
+<meta property="og:url" content="https://labs.neilrackett.com/atarist-remastered/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://labs.neilrackett.com/atarist-remastered/images/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="640">
+<meta property="og:image:height" content="400">
+<meta property="og:image:alt" content="Lemmings walking through a cave to the exit">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@neilrackett">
+<meta name="twitter:creator" content="@neilrackett">
+<meta name="twitter:image:alt" content="Lemmings walking through a cave to the exit">
+<link rel="icon" href="images/favicon.svg">
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+<nav aria-label="Windows">
+	<a href="#about" draggable="false"><img class="icon" src="images/new-program.svg" alt="" draggable="false"><span>About</span></a>
+	<a href="#lemmings" draggable="false"><img class="icon" src="images/disk-a.svg" alt="" draggable="false"><span>Lemmings</span></a>
+	<a href="#lemmings2" draggable="false"><img class="icon" src="images/disk-b.svg" alt="" draggable="false"><span>Lemmings 2</span></a>
+	<a class="hidden" href="#simcity" draggable="false"><img class="icon" src="images/disk-c.svg" alt="" draggable="false"><span>SimCity</span></a>
+</nav>
+<main>
+<h1>Atari ST Remastered</h1>
+<section class="window" id="about" aria-labelledby="about-title">
+	<header>
+		<div class="gadget"><img src="images/close.svg" alt="" draggable="false"></div>
+		<div class="title">
+			<h2 id="about-title">About</h2>
+		</div>
+		<div class="gadget"><img src="images/full.svg" alt="" draggable="false"></div>
+	</header>
+	<div class="view">
+		<div class="work">
+			<p>Welcome to Atari ST Remastered, a collection of classic games updated and enhanced by <a href="https://neilrackett.com/atarist">Neil Rackett</a> to add new sounds, make them faster, prettier, hard drive installable and generally better all around.</p>
+			<p>It all happens in your browser. Your disks aren't uploaded anywhere.</p>
+		</div>
+		<div class="vbar" aria-hidden="true">
+			<div class="gadget"><img src="images/up.svg" alt="" draggable="false"></div>
+			<div class="gadget"><img src="images/down.svg" alt="" draggable="false"></div>
+		</div>
+	</div>
+	<div class="hbar" aria-hidden="true">
+		<div class="gadget"><img src="images/left.svg" alt="" draggable="false"></div>
+		<div class="gadget"><img src="images/right.svg" alt="" draggable="false"></div>
+		<div class="gadget"><img src="images/size.svg" alt="" draggable="false"></div>
+	</div>
+	</section>
+	
+	<section class="window" id="lemmings" aria-labelledby="lemmings-title">
+		<header>
+			<div class="gadget"><img src="images/close.svg" alt="" draggable="false"></div>
+			<div class="title">
+				<h2 id="lemmings-title">Lemmings Remastered</h2>
+			</div>
+			<div class="gadget"><img src="images/full.svg" alt="" draggable="false"></div>
+		</header>
+		<div class="info">0 bytes used in 0 items.</div>
+	<div class="view">
+	<div class="work">
+		<img class="hero" src="images/hero-lemmings.webp" width="640" height="400" alt="Lemmings walking through a cave to the exit" draggable="false">
+		<p>Drop your disks here to STE-enhance your Lemmings!</p>
+		<p>Give your Lemmings a voice and enjoy all of the "Let's go!"s and "Oh no!"s that were sadly missing from the original ST release on your STE, TT or Falcon, and run it from floppy disk or hard drive.</p>
+
+		<ul class="disks">
+			<li data-slot="st">
+				<img class="icon" src="images/disk-a.svg" alt="" draggable="false">
+				<div><strong>Atari ST disk</strong> <span class="dim">The Replicants / ST Amigos version, as an .st image</span></div>
+			</li>
+			<li data-slot="amiga">
+				<img class="icon" src="images/disk-b.svg" alt="" draggable="false">
+				<div><strong>Amiga disk 2</strong> <span class="dim">The original Lemmings, as an .ipf image</span></div>
+			</li>
+		</ul>
+
+		<div class="pick" hidden>
+			<button class="button" type="button">Choose files...</button>
+			<input type="file" multiple hidden>
+		</div>
+		<noscript><p>This page needs JavaScript, because it's your browser that does the work.</p></noscript>
+
+		<div class="messages" role="status"></div>
+
+		<div class="result" hidden>
+			<h3 tabindex="-1">Your new version is ready</h3>
+			<div class="downloads">
+				<div>
+					<img class="icon" src="images/disk-a.svg" alt="" draggable="false">
+					<a class="button main" data-file="floppy" download="LEMMINGS.ST">Download floppy image</a>
+					<p class="dim">Put LEMMINGS.ST on a Gotek or in an emulator and boot from it. Needs 1MB of memory.</p>
+				</div>
+				<div>
+					<img class="icon" src="images/disk-c.svg" alt="" draggable="false">
+					<a class="button main" data-file="zip" download="LEMMINGS.zip">Download hard disk folder</a>
+					<p class="dim">Unzip it, copy the folder to your hard disk and run LEMMINGS.PRG. Needs 2MB of memory.</p>
+				</div>
+			</div>
+			<footer>Reset the machine to quit the game.</footer>
+		</div>
+		</div>
+		<div class="vbar" aria-hidden="true">
+			<div class="gadget"><img src="images/up.svg" alt="" draggable="false"></div>
+			<div class="gadget"><img src="images/down.svg" alt="" draggable="false"></div>
+		</div>
+		</div>
+		<div class="hbar" aria-hidden="true">
+			<div class="gadget"><img src="images/left.svg" alt="" draggable="false"></div>
+			<div class="gadget"><img src="images/right.svg" alt="" draggable="false"></div>
+			<div class="gadget"><img src="images/size.svg" alt="" draggable="false"></div>
+		</div>
+</section>
+
+<section class="window" id="lemmings2" aria-labelledby="lemmings2-title">
+	<header>
+		<div class="gadget"><img src="images/close.svg" alt="" draggable="false"></div>
+		<div class="title">
+			<h2 id="lemmings2-title">Lemmings 2 Remastered</h2>
+		</div>
+		<div class="gadget"><img src="images/full.svg" alt="" draggable="false"></div>
+	</header>
+	<div class="info">0 bytes used in 0 items.</div>
+	<div class="view">
+		<div class="work">
+			<img class="hero" src="images/hero-lemmings2.png" width="640" height="420" alt="A whole beach level of Lemmings 2, from one side of the screen to the other, in TT medium resolution" draggable="false">
+			<p>Drop your files here to give your Tribes a bigger world!</p>
+			<p>See up to four times as much of every level in medium resolution on your TT, and run it from your hard drive. On an ST, STE or Falcon it plays in ST low.</p>
+
+			<ul class="disks">
+				<li data-slot="loader">
+					<img class="icon" src="images/program.svg" alt="" draggable="false">
+					<div><strong>START.TOS</strong> <span class="dim">The loader from PP's hard disk version</span></div>
+				</li>
+				<li data-slot="disk">
+					<img class="icon" src="images/disk-a.svg" alt="" draggable="false">
+					<div><strong>L2RD</strong> <span class="dim">The game's disk, from the same version</span></div>
+				</li>
+			</ul>
+
+			<div class="pick" hidden>
+				<button class="button" type="button">Choose files...</button>
+				<input type="file" multiple hidden>
+			</div>
+			<noscript>
+				<p>This page needs JavaScript, because it's your browser that does the work.</p>
+			</noscript>
+
+			<div class="messages" role="status"></div>
+
+			<div class="result" hidden>
+				<h3 tabindex="-1">Your new version is ready</h3>
+				<div class="downloads">
+					<div>
+						<img class="icon" src="images/disk-c.svg" alt="" draggable="false">
+						<a class="button main" data-file="zip" download="LEMMINGS2.zip">Download hard disk folder</a>
+						<p class="dim">Unzip it, copy the folder to your hard disk and run LEMMING2.PRG. Needs 2MB of memory, and for TT medium 800K of TT RAM as well, or 4MB.</p>
+					</div>
+				</div>
+				<footer>Reset the machine to quit the game.</footer>
+			</div>
+		</div>
+		<div class="vbar" aria-hidden="true">
+			<div class="gadget"><img src="images/up.svg" alt="" draggable="false"></div>
+			<div class="gadget"><img src="images/down.svg" alt="" draggable="false"></div>
+		</div>
+	</div>
+	<div class="hbar" aria-hidden="true">
+		<div class="gadget"><img src="images/left.svg" alt="" draggable="false"></div>
+		<div class="gadget"><img src="images/right.svg" alt="" draggable="false"></div>
+		<div class="gadget"><img src="images/size.svg" alt="" draggable="false"></div>
+	</div>
+</section>
+
+<section class="window hidden" id="simcity" aria-labelledby="simcity-title">
+	<header>
+		<div class="gadget"><img src="images/close.svg" alt="" draggable="false"></div>
+		<div class="title">
+			<h2 id="simcity-title">SimCity Remastered</h2>
+		</div>
+		<div class="gadget"><img src="images/full.svg" alt="" draggable="false"></div>
+	</header>
+	<div class="info">0 bytes used in 0 items.</div>
+	<div class="view">
+		<div class="work">
+			<img class="hero" src="images/hero-simcity.png" width="640" height="480" alt="San Francisco in 1906 in SimCity, filling a 640x480 screen" draggable="false">
+			<p>Drop your disk here to give your city room to grow!</p>
+			<p>Fill your screen with SimCity in any mode with 16 or more colours, from ST low to TT medium and Falcon true colour, and run it from floppy disk or hard drive.</p>
+
+			<ul class="disks">
+				<li data-slot="st">
+					<img class="icon" src="images/disk-a.svg" alt="" draggable="false">
+					<div><strong>Atari ST disk</strong> <span class="dim">The 1989 Maxis version, as an .st image</span></div>
+				</li>
+			</ul>
+
+			<div class="pick" hidden>
+				<button class="button" type="button">Choose files...</button>
+				<input type="file" multiple hidden>
+			</div>
+			<noscript>
+				<p>This page needs JavaScript, because it's your browser that does the work.</p>
+			</noscript>
+
+			<div class="messages" role="status"></div>
+
+			<div class="result" hidden>
+				<h3 tabindex="-1">Your new version is ready</h3>
+				<div class="downloads">
+					<div>
+						<img class="icon" src="images/disk-a.svg" alt="" draggable="false">
+						<a class="button main" data-file="floppy" download="SIMCITY.ST">Download floppy image</a>
+						<p class="dim">Put SIMCITY.ST on a Gotek or in an emulator and run SIMCITY.PRG from the desktop.</p>
+					</div>
+					<div>
+						<img class="icon" src="images/disk-c.svg" alt="" draggable="false">
+						<a class="button main" data-file="zip" download="SIMCITY.zip">Download hard disk folder</a>
+						<p class="dim">Unzip it, copy the folder to your hard disk and run SIMCITY.PRG.</p>
+					</div>
+				</div>
+				<footer>On a TT or Falcon, choose your screen mode on the desktop first.</footer>
+			</div>
+	</div>
+	<div class="vbar" aria-hidden="true">
+		<div class="gadget"><img src="images/up.svg" alt="" draggable="false"></div>
+		<div class="gadget"><img src="images/down.svg" alt="" draggable="false"></div>
+	</div>
+	</div>
+	<div class="hbar" aria-hidden="true">
+		<div class="gadget"><img src="images/left.svg" alt="" draggable="false"></div>
+		<div class="gadget"><img src="images/right.svg" alt="" draggable="false"></div>
+		<div class="gadget"><img src="images/size.svg" alt="" draggable="false"></div>
+	</div>
+</section>
+</main>
+<script src="shared.js"></script>
+<script src="lemmings/launcher.js"></script>
+<script src="lemmings/lemmings.js"></script>
+<script src="lemmings2/launcher.js"></script>
+<script src="lemmings2/lemmings2.js"></script>
+<script src="simcity/patches.js"></script>
+<script src="simcity/simcity.js"></script>
+<script src="page.js"></script>
+<script src="analytics.js"></script>
+</body>
+</html>
