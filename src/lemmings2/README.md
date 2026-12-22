@@ -2,78 +2,12 @@
 
 # Lemmings 2: The Tribes
 
-![Lemmings 2](../../docs/images/hero-lemmings2.png)
-
-Lemmings 2 in TT medium resolution, by [Neil Rackett](https://neilrackett.com/atarist).
-
-## Introduction
-
-This is Lemmings 2: The Tribes for the Atari ST (1993), in PP's hard disk
-version, upgraded to play its levels in TT medium resolution on a TT:
-
-- a level fills the 640×480 screen at one screen pixel to each of the game's,
-  so you see four times as much of it: 640×440 of the level, against 320×160
-- most levels fit on the screen whole, so they don't scroll at all; one that
-  is smaller than the screen sits in the middle of it
-- the tools are under the middle of the level, as they were, in their own
-  colours
-- the titles, the map and the screens between levels are as they were, in
-  ST low
-
-On any other machine it plays as PP's version does, in ST low. On every
-machine it goes straight to the game: PP's screen of text about the machine,
-which waited for a key, is skipped.
-
-## Making it
-
-Open [`docs/index.html`](../../docs/index.html) at the top of the repo and drop
-`START.TOS` and `L2RD` from your own copy of PP's hard disk version onto its
-Lemmings 2 window. It gives you a hard disk folder with those two, unchanged,
-and `LEMMING2.PRG`, whose source is here. There's nothing to install and nothing
-is uploaded, and the page contains none of the game: the routines
-`LEMMING2.PRG` needs are copied from your own.
-
-The rest of PP's version is left out, as the game plays without it: GameX's tool
-(`GXUT260.PRG` and `GXSPE`), a picture PP's loader shows first on an ST, STE
-or Falcon (`LEMMING2.PCH`), and PP's notes (`README.TXT`).
-
-## Playing it
-
-Run `LEMMING2.PRG` from the desktop, in any resolution. Reset the machine to
-quit.
-
-Holding a Shift key down as `LEMMING2.PRG` starts plays the whole game in
-ST low on a TT too.
-
-In a level, the view scrolls when you push the pointer against an edge of
-the screen, as before; the bottom edge is now below the tools. A click
-outside the level and the tools does nothing.
-
-## System requirements
-
-- For TT medium: an Atari TT with a colour monitor, 2MB of ST RAM and 800K
-  of TT RAM free, or 4MB of ST RAM
-- Otherwise, as PP's version: an Atari ST, STE, Mega STE, TT or Falcon with
-  2MB or more, and little of the low memory in use (a clean boot, and a
-  hard disk driver with a small cache)
-
-F9 is GameX's key in PP's version: it leaves the game for the desktop with
-its state in memory, for GameX's tool to save or carry on from. In TT medium
-F9 does nothing, as that state would be kept in the memory the bigger
-screens use. In ST low it is as PP made it, but the tool isn't in
-the folder the page makes: copy `GXUT260.PRG` and `GXSPE` there from PP's version if you
-want it.
-
-The skipped screen was also the way to PP's settings for a Mega STE's speed
-and a Falcon's or TT's caches (M). Those now stay as the machine has them
-when the game starts.
-
-Tested in Hatari as a TT (TOS 3.06) with 2MB of ST RAM and 4MB of TT RAM,
-but not yet on a real TT. The tools get their colours from a Timer B
-interrupt 440 lines down the screen: Hatari 2.6.1 counts 200 lines a frame
-on a TT and has one palette for the whole picture, so there the tools are
-in the level's colours. [This fork](https://github.com/neilrackett/hatari)
-counts them as a TT does.
+The new launcher, `LEMMING2.PRG`, that the web page puts with PP's hard disk
+version of Lemmings 2 for the Atari ST (1993). On a TT it plays the levels in TT
+medium, 640×480, at one screen pixel to each of the game's: 640×440 of the level,
+against 320×160, with the tools under it. The titles, the map and the screens
+between levels stay in ST low, as does the whole game on any other machine. On
+every machine it skips PP's screen of text, which waited for a key.
 
 ## Building
 
@@ -117,6 +51,29 @@ Everything is checked first: `LEMMING2.PRG` only changes a `START.TOS` and a
 loader it recognises, and the game is only patched if every byte it replaces
 is what it expects. If not, the game plays in ST low as before. The details
 are in `tt.s` and `lemm2tt.s`.
+
+## Notes
+
+- Holding a Shift key down as `LEMMING2.PRG` starts plays the whole game in
+  ST low on a TT too.
+- TT medium needs a colour monitor, and 2MB of ST RAM with 800K of TT RAM free, or
+  4MB of ST RAM. With less memory the game plays in ST low.
+- The page leaves out the rest of PP's version, as the game plays without it:
+  GameX's tool (`GXUT260.PRG` and `GXSPE`), a picture PP's loader shows first
+  on an ST, STE or Falcon (`LEMMING2.PCH`), and PP's notes (`README.TXT`).
+- F9 is GameX's key: it leaves the game for the desktop with its state in memory,
+  for GameX's tool to save or carry on from. In TT medium it does nothing, as
+  that state would be kept in the memory the bigger screens use. In ST low it is
+  as PP made it, for anyone who copies the tool back in.
+- The skipped screen was also the way to PP's settings for a Mega STE's speed
+  and a Falcon's or TT's caches (M). Those now stay as the machine has them when
+  the game starts.
+- Tested in Hatari as a TT (TOS 3.06) with 2MB of ST RAM and 4MB of TT RAM, but
+  not yet on a real TT. The tools get their colours from a Timer B interrupt 440
+  lines down the screen: Hatari 2.6.1 counts 200 lines a frame on a TT and has
+  one palette for the whole picture, so there the tools are in the level's
+  colours. [This fork](https://github.com/neilrackett/hatari) counts them as a
+  TT does.
 
 ## Files
 

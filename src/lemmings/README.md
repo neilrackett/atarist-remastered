@@ -1,53 +1,12 @@
 <!-- Copyright (C) 2026 Neil Rackett -->
 
-# Lemmings
+# Lemmings and Holiday Lemmings
 
-![Lemmings](../../docs/images/hero-lemmings.webp)
-
-STE-enhanced Lemmings, by [Neil Rackett](https://neilrackett.com/atarist).
-
-## Introduction
-
-This is Lemmings for the Atari ST (1991), from the Replicants / ST Amigos
-disk image, upgraded to:
-
-- run from your hard disk, or from a disk image you can boot on a Gotek,
-  which needs only 1MB
-- play the Amiga version's sound effects on an STE or Mega STE: "Let's go!",
-  "Oh no!", "Yippee!" and the rest, plus the traps, fire and water sounds the
-  ST version left out
-- skip the cracktro, trainer and level prompt, and start at level 1
-
-## Making it
-
-Open [`docs/index.html`](../../docs/index.html) at the top of the repo and drop your
-own disk images onto its Lemmings window:
-
-- the Replicants / ST Amigos disk, as an `.st` image
-- disk 2 of the original Amiga Lemmings, as an `.ipf` image
-
-It gives you a floppy image and a hard disk folder. There's nothing to install
-and nothing is uploaded, and the page contains none of the game, the crack or
-the samples. What's here is the source of the new launcher it puts in.
-
-## Playing it
-
-- From a hard disk, run `LEMMINGS.PRG` from the desktop. It loads the game into
-  RAM, showing a progress bar, and then the game starts.
-- From the floppy image, boot from it. It loads only the samples first, then
-  each level from the disk as you play, as the original did.
-
-Reset the machine to quit. Delete `SAMPLES.DAT` if you'd rather have the ST's own
-YM sound effects.
-
-## System requirements
-
-- Atari ST, STE, Mega STE or TT with 2MB of ST RAM or more; or with 1MB,
-  booted from the floppy image
-- STE, Mega STE or TT for the Amiga sound effects; an ST plays the YM effects
-
-On a Mega STE the game runs at whatever speed the control panel is set to. On
-a TT it runs with the 68030's caches off.
+The new launcher, `LEMMINGS.PRG`, that the web page puts in Lemmings for the
+Atari ST (1991, the Replicants / ST Amigos disk). It runs the game from a hard
+disk, or from a floppy in 1MB, with the Amiga's sound effects on machines with
+DMA sound, and skips the cracktro, trainer and level prompt. Holiday Lemmings
+uses the same launcher.
 
 ## Building
 
@@ -107,6 +66,12 @@ and the accessories have there, to just above the game, and notes the hardware
 settings the game changes; Quit puts them all back and ends the program. In a
 1MB machine with a lot loaded there may be no room for the copy, and then Quit
 restarts the machine instead.
+
+## Notes
+
+- Deleting `SAMPLES.DAT` brings back the ST's own YM sound effects.
+- On a Mega STE the game runs at whatever speed the control panel is set to. On
+  a TT it runs with the 68030's caches off.
 
 ## Files
 
