@@ -3,47 +3,7 @@
 (() => {
 	"use strict";
 
-	const { DiskError, view, crc32, crcOfFiles, fromBase64, stamp, makeFloppy, makeZip, games, data } = Remastered;
-
-	function unpack(b) {
-		const dv = view(b);
-		let from = b.length;
-		const long = () => dv.getUint32(from -= 4);
-		const size = long();
-		long();
-		let word = long();
-		const bit = () => {
-			let low = word & 1;
-			word >>>= 1;
-			if (!word) {
-				const next = long();
-				low = next & 1;
-				word = (next >>> 1 | 0x80000000) >>> 0;
-			}
-			return low;
-		};
-		const bits = n => {
-			let v = 0;
-			while (n--) v = v << 1 | bit();
-			return v;
-		};
-		const out = new Uint8Array(size);
-		let to = size;
-		const copy = (n, offset) => { while (n--) out[--to] = out[to + offset]; };
-		const bytes = n => { while (n--) out[--to] = bits(8); };
-		while (to > 0) {
-			if (!bit()) {
-				if (bit()) copy(2, bits(8));
-				else bytes(bits(3) + 1);
-				continue;
-			}
-			const kind = bits(2);
-			if (kind === 3) bytes(bits(8) + 9);
-			else if (kind === 2) copy(bits(8) + 1, bits(12));
-			else copy(kind + 3, bits(9 + kind));
-		}
-		return out;
-	}
+	const { DiskError, unpack, view, crc32, crcOfFiles, fromBase64, stamp, makeFloppy, makeZip, games, data } = Remastered;
 
 	function patch(program, { grow, patches, palettes }) {
 		const from = view(program);

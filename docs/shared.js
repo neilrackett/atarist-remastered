@@ -5,7 +5,12 @@ globalThis.Remastered = (() => {
 
 	class DiskError extends Error {}
 
-	const ascii = (b, from, to) => String.fromCharCode(...b.subarray(from, to));
+	const ascii = (b, from, to) => {
+		let text = "";
+		for (const c of b.subarray(from, to)) text += String.fromCharCode(c);
+		return text;
+	};
+	const toBytes = text => Uint8Array.from(text, c => c.charCodeAt(0));
 	const view = b => new DataView(b.buffer, b.byteOffset, b.length);
 
 	const CRC = new Uint32Array(256).map((_, n) => {
@@ -24,7 +29,7 @@ globalThis.Remastered = (() => {
 		return crc;
 	}
 
-	const fromBase64 = text => Uint8Array.from(atob(text), c => c.charCodeAt(0));
+	const fromBase64 = text => toBytes(atob(text));
 
 	const stamp = (year, month, day, hour) => ({ time: hour << 11, date: (year - 1980) << 9 | month << 5 | day });
 
@@ -54,6 +59,88 @@ globalThis.Remastered = (() => {
 			files.set(name, { data: out, time: u16(e + 22), date: u16(e + 24) });
 		}
 		return files;
+	}
+
+	function readIpf(b) {
+		const dv = view(b), images = new Map(), tracks = [];
+		for (let p = 0; p + 12 <= b.length;) {
+			const id = ascii(b, p, p + 4), size = dv.getUint32(p + 4);
+			const field = i => dv.getUint32(p + 12 + 4 * i);
+			if (size < 12) throw new DiskError("This IPF image is damaged.");
+			let next = p + size;
+			if (id === "IMGE") {
+				images.set(field(13), { track: field(0), head: field(1), blocks: field(10) });
+			} else if (id === "DATA") {
+				const image = images.get(field(3)), base = next, runs = [];
+				next += field(0);
+				if (!image || next > b.length) throw new DiskError("This IPF image is damaged or incomplete.");
+				for (let i = 0; i < image.blocks && next > base; i++) {
+					const block = base + 32 * i;
+					const inBits = dv.getUint32(block + 20) & 4;
+					let q = base + dv.getUint32(block + 28);
+					while (q < next && b[q]) {
+						const type = b[q] & 31;
+						let width = b[q++] >> 5, count = 0;
+						while (width--) count = count * 256 + b[q++];
+						const bytes = inBits ? Math.ceil(count / 8) : count;
+						if (type === 2) runs.push(b.subarray(q, q + bytes));
+						if (type !== 5) q += bytes;
+					}
+				}
+				tracks.push({ ...image, runs });
+			}
+			p = next;
+		}
+		return tracks;
+	}
+
+	// Amiga disks keep a word's odd bits apart from its even ones
+	const SPREAD = Array.from({ length: 256 }, (_, b) => {
+		let v = 0;
+		for (let i = 0; i < 8; i++) v |= (b >> i & 1) << 2 * i;
+		return v;
+	});
+	const weave = (odd, even) => SPREAD[odd] << 1 | SPREAD[even];
+
+	// ByteKiller, which packed the files of more than one of the games
+	function unpack(b) {
+		const dv = view(b);
+		let from = b.length;
+		const long = () => dv.getUint32(from -= 4);
+		const size = long();
+		long();
+		let word = long();
+		const bit = () => {
+			let low = word & 1;
+			word >>>= 1;
+			if (!word) {
+				const next = long();
+				low = next & 1;
+				word = (next >>> 1 | 0x80000000) >>> 0;
+			}
+			return low;
+		};
+		const bits = n => {
+			let v = 0;
+			while (n--) v = v << 1 | bit();
+			return v;
+		};
+		const out = new Uint8Array(size);
+		let to = size;
+		const copy = (n, offset) => { while (n--) out[--to] = out[to + offset]; };
+		const bytes = n => { while (n--) out[--to] = bits(8); };
+		while (to > 0) {
+			if (!bit()) {
+				if (bit()) copy(2, bits(8));
+				else bytes(bits(3) + 1);
+				continue;
+			}
+			const kind = bits(2);
+			if (kind === 3) bytes(bits(8) + 9);
+			else if (kind === 2) copy(bits(8) + 1, bits(12));
+			else copy(kind + 3, bits(9 + kind));
+		}
+		return out;
 	}
 
 	function makeFloppy(files, { label, serial, tracks, sectors, media, auto = [], time, date }) {
@@ -157,9 +244,11 @@ globalThis.Remastered = (() => {
 	const games = {}, data = {};
 
 	function identify(b, wanted) {
+		// Some disks are for more than one game, so the one whose window it is goes first
+		const order = [wanted, ...Object.keys(games).filter(game => game !== wanted)];
 		const ask = (method, what) => {
-			for (const [game, { [method]: knows }] of Object.entries(games)) {
-				const found = knows?.(what);
+			for (const game of order) {
+				const found = games[game][method]?.(what);
 				if (found) return { ...found, game };
 			}
 			return null;
@@ -178,11 +267,12 @@ globalThis.Remastered = (() => {
 			if (disk) return disk;
 			throw no("This is an ST disk, but not one this page can use.");
 		}
+		if (start.startsWith("CAPS")) throw no("This is an Amiga disk, but not one this page can use.");
 		if (start.startsWith("DOS") || b.length === 901120) {
 			throw no("This is an ADF, which this page can't use.");
 		}
 		throw no("This isn't a file this page can use.");
 	}
 
-	return { DiskError, ascii, view, crc32, crcOfFiles, fromBase64, stamp, readStDisk, makeFloppy, makeZip, identify, games, data };
+	return { DiskError, ascii, toBytes, view, crc32, crcOfFiles, fromBase64, stamp, readStDisk, readIpf, weave, unpack, makeFloppy, makeZip, identify, games, data };
 })();

@@ -99,11 +99,11 @@ img {
 	filter: none;
 }
 
-#lemmings .hero {
+.hero[height="400"] {
 	--height: 400;
 }
 
-#lemmings2 .hero {
+.hero[height="420"] {
 	--height: 420;
 }
 
@@ -121,33 +121,19 @@ header, .info { display: flex; border-bottom: 1px solid var(--ink); line-height:
 	margin: 0 1px;
 	border: solid var(--ink);
 	border-width: 0 1px;
+	overflow: clip;
+	/* Leaves an even width, so that a centred title starts on a whole pixel */
+	padding: 0 mod(100%, 1px) 0 round(down, mod(100%, 2px), 1px);
 	background: conic-gradient(from 90deg at 1px 1px, var(--ink) 25%, var(--paper) 0) 0 0 / 2px 2px;
 	text-align: center;
-}
-
-#about {
-	--width: 56px;
-}
-
-#lemmings {
-	--width: 168px;
-}
-
-#lemmings2 {
-	--width: 184px;
-}
-
-#simcity {
-	--width: 160px;
 }
 header .gadget:first-child { box-shadow: 1px 0 var(--ink); }
 header .gadget:last-child { box-shadow: -1px 0 var(--ink); }
 h2 {
-	width: var(--width);
+	width: max-content;
 	height: 17px;
 	margin: 0 auto;
-	margin-left: max(0px, round(up, 50% - var(--width) / 2, 1px));
-	padding-top: 1px;
+	padding: 1px 8px 0;
 	background: var(--paper);
 	font: inherit;
 	white-space: nowrap;

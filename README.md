@@ -4,26 +4,28 @@
 
 A collection of classic Atari ST games remastered by [Neil Rackett](https://neilrackett.com/atarist) to add new sounds, make them faster, prettier, hard drive installable and generally better all around.
 
-| Game       | What's new                                                         | Notes        |
-| ---------- | ------------------------------------------------------------------ | ------------ |
-| Lemmings   | The Amiga's sound effects on an STE, and runs from your hard drive |              |
-| Lemmings 2 | TT medium resolution, so you see up to four times as much          |              |
-| SimCity    | Any screen mode with 16 or more colours, on a TT or Falcon too     | Coming soon! |
+| Game             | What's new                                                         | Notes                 |
+| ---------------- | ------------------------------------------------------------------ | --------------------- |
+| Holiday Lemmings | The Amiga's Xmas and Holiday Lemmings on an ST, up to 72 levels    | From your Amiga disks |
+| Lemmings         | The Amiga's sound effects on an STE, and runs from your hard drive |                       |
+| Lemmings 2       | TT medium resolution, so you see up to four times as much          |                       |
+| SimCity          | Any screen mode with 16 or more colours, on a TT or Falcon too     | Coming soon!          |
 
 ## Making them in your browser
 
 Open [`docs/index.html`](docs/index.html). It has a window for each game: drop
 your own disks or files onto it and it gives you the finished game to download,
-as a folder for your hard disk and, for Lemmings and SimCity, a floppy image.
+as a folder for your hard disk and, except for Lemmings 2, a floppy image.
 
 There's nothing to install and nothing is uploaded. The page is only HTML, CSS
 and JavaScript, so it works straight from the folder, or from any web host that
 can serve files. It contains none of the games.
 
 - `page.js` runs the windows
-- `shared.js` reads ST disks and writes floppy images and zips
-- `lemmings/`, `lemmings2/` and `simcity/` make each game. `launcher.js` and
-  `patches.js` in those are the new Atari code that goes into it
+- `shared.js` reads disk images, unpacks files and writes floppy images and zips
+- `holiday-lemmings/`, `lemmings/`, `lemmings2/` and `simcity/` make each game.
+  `launcher.js` and `patches.js` in those are the new Atari code that goes into
+  it. `holiday-lemmings/menu.js` redraws the Amiga's menus at the ST's size
 - `images/` has the parts of a GEM window and its icons
 - `fonts/` has its lettering, the ST's own system font, made from
   [Atarist](https://github.com/ntwk/atarist-font) by ntwk, and that font's BSD

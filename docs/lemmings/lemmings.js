@@ -3,47 +3,9 @@
 (() => {
 	"use strict";
 
-	const { DiskError, ascii, view, crc32, crcOfFiles, fromBase64, stamp, makeFloppy, makeZip, games, data } = Remastered;
+	const { DiskError, ascii, view, crc32, crcOfFiles, fromBase64, stamp, readIpf, weave, makeFloppy, makeZip, games, data } = Remastered;
 
-	function readIpf(b) {
-		const dv = view(b), images = new Map(), tracks = [];
-		for (let p = 0; p + 12 <= b.length;) {
-			const id = ascii(b, p, p + 4), size = dv.getUint32(p + 4);
-			const field = i => dv.getUint32(p + 12 + 4 * i);
-			if (size < 12) throw new DiskError("This IPF image is damaged.");
-			let next = p + size;
-			if (id === "IMGE") {
-				images.set(field(13), { track: field(0), head: field(1), blocks: field(10) });
-			} else if (id === "DATA") {
-				const image = images.get(field(3)), base = next, runs = [];
-				next += field(0);
-				if (!image || next > b.length) throw new DiskError("This IPF image is damaged or incomplete.");
-				for (let i = 0; i < image.blocks && next > base; i++) {
-					const block = base + 32 * i;
-					const inBits = dv.getUint32(block + 20) & 4;
-					let q = base + dv.getUint32(block + 28);
-					while (q < next && b[q]) {
-						const type = b[q] & 31;
-						let width = b[q++] >> 5, count = 0;
-						while (width--) count = count * 256 + b[q++];
-						const bytes = inBits ? Math.ceil(count / 8) : count;
-						if (type === 2) runs.push(b.subarray(q, q + bytes));
-						if (type !== 5) q += bytes;
-					}
-				}
-				tracks.push({ ...image, runs });
-			}
-			p = next;
-		}
-		return tracks;
-	}
-
-	const SPREAD = Array.from({ length: 256 }, (_, b) => {
-		let v = 0;
-		for (let i = 0; i < 8; i++) v |= (b >> i & 1) << 2 * i;
-		return v;
-	});
-	const word = (b, i) => SPREAD[b[i]] << 1 | SPREAD[b[i + 1]];
+	const word = (b, i) => weave(b[i], b[i + 1]);
 
 	const SECTOR = 1024, SECTORS = 6, TRACK = SECTOR * SECTORS;
 	const RAWTRACK = 2 + SECTORS * (2 + SECTOR);
@@ -141,16 +103,17 @@
 	function resample(x, up, down) {
 		const bessel = v => {
 			let sum = 1, term = 1;
-			for (let k = 1; k < 60; k++) sum += term *= (v / 2 / k) ** 2;
+			for (let k = 1; k < 20; k++) sum += term *= (v / 2 / k) ** 2;
 			return sum;
 		};
 		const widest = Math.max(up, down), half = 10 * widest;
 		const taps = new Float64Array(2 * half + 1);
+		const peak = bessel(5);
 		let total = 0;
 		for (let i = 0; i < taps.length; i++) {
 			const t = (i - half) / widest;
 			const sinc = t ? Math.sin(Math.PI * t) / (Math.PI * t) : 1;
-			taps[i] = sinc * bessel(5 * Math.sqrt(1 - ((i - half) / half) ** 2)) / bessel(5);
+			taps[i] = sinc * bessel(5 * Math.sqrt(1 - ((i - half) / half) ** 2)) / peak;
 			total += taps[i];
 		}
 		for (let i = 0; i < taps.length; i++) taps[i] *= up / total;
@@ -174,7 +137,9 @@
 
 	function makeSamples(sounds) {
 		const datas = SAMPLES.map(([file, index, size, rate]) => {
-			const y = resample(sounds[file][index].subarray(0, size), ...limitDenominator(RATE, rate, 2000));
+			const sound = sounds[file]?.[index];
+			if (!sound) return new Int8Array(0);
+			const y = resample(sound.subarray(0, size), ...limitDenominator(RATE, rate, 2000));
 			const out = new Int8Array(y.length + (y.length & 1));
 			y.forEach((v, i) => { out[i] = Math.max(-128, Math.min(127, roundHalfEven(v))); });
 			return out;
@@ -262,7 +227,7 @@
 		const { files, bad } = readAmigaDisk(b);
 		if (!files.has("BasicFX") || !files.has("FullFX")) {
 			if (files.has("noises")) return { note: "This is Amiga disk 1, which isn't needed: the sounds are all on disk 2." };
-			throw new DiskError("This is an Amiga disk, but not disk 2 of the original Lemmings.");
+			return null;
 		}
 		if (bad) throw new DiskError(`This Amiga image is damaged: ${bad} of its sectors can't be read properly.`);
 		const sounds = { BasicFX: readSounds(files.get("BasicFX")), FullFX: readSounds(files.get("FullFX")) };
@@ -285,21 +250,29 @@
 		return { slot: "st", files, crack, exact };
 	}
 
-	const RELEASED = stamp(1991, 2, 14, 12);
+	function makeLauncher(program, crack) {
+		const launcher = fromBase64(program);
+		launcher.set(crack, ascii(launcher).indexOf(MARKER));
+		return launcher;
+	}
 
-	function build({ st, amiga }) {
-		const launcher = fromBase64(data.lemmings);
-		launcher.set(st.crack, ascii(launcher, 0, launcher.length).indexOf(MARKER));
-
+	// The game's own files, and ours, which get the date it was released
+	function makeDisks(name, serial, released, theirs, ours) {
 		const files = new Map([
-			...st.files,
-			["LEMMINGS.PRG", { data: launcher, ...RELEASED }],
-			["SAMPLES.DAT", { data: makeSamples(amiga.sounds), ...RELEASED }],
+			...theirs,
+			...[...ours].map(([name, data]) => [name, { data, ...released }]),
 		].sort(([a], [b]) => a < b ? -1 : 1));
 		const floppy = makeFloppy(files, {
-			label: "LEMMINGS", serial: 0x4c454d4d, tracks: 82, sectors: 11, media: 0xf0, auto: ["LEMMINGS.PRG"], ...RELEASED,
+			label: name, serial, tracks: 82, sectors: 11, media: 0xf0, auto: ["LEMMINGS.PRG"], ...released,
 		});
-		return { files, floppy, zip: makeZip("LEMMINGS", files) };
+		return { files, floppy, zip: makeZip(name, files) };
+	}
+
+	function build({ st, amiga }) {
+		return makeDisks("LEMMINGS", 0x4c454d4d, stamp(1991, 2, 14, 12), st.files, [
+			["LEMMINGS.PRG", makeLauncher(data.lemmings, st.crack)],
+			["SAMPLES.DAT", makeSamples(amiga.sounds)],
+		]);
 	}
 
 	games.lemmings = {
@@ -308,4 +281,6 @@
 		disk: identifySt,
 		build,
 	};
+
+	Remastered.lemmings = { readSounds, makeSamples, identifySt, makeLauncher, makeDisks };
 })();

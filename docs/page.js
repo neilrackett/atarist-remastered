@@ -65,8 +65,11 @@
 		result.hidden = true;
 		win.urls.forEach(URL.revokeObjectURL);
 		win.urls = [];
-		const needed = [...win.element.querySelectorAll("[data-slot]")];
-		if (!needed.every(slot => win.slots[slot.dataset.slot])) return;
+		// It takes every disk, and one or more of any that are marked data-any
+		const slots = selector => [...win.element.querySelectorAll(selector)];
+		const filled = slot => slot.dataset.slot in win.slots;
+		const any = slots("[data-any]");
+		if (!slots("[data-slot]:not([data-any])").every(filled) || (any.length && !any.some(filled))) return;
 		let made;
 		try {
 			made = games[win.id].build(win.slots);
@@ -80,6 +83,7 @@
 			link.href = URL.createObjectURL(new Blob([made[kind]], { type: kind === "zip" ? "application/zip" : "application/octet-stream" }));
 			win.urls.push(link.href);
 		}
+		if (made.note) result.querySelector(".made").textContent = made.note;
 		result.hidden = false;
 		result.querySelector("h3").focus({ preventScroll: true });
 		result.scrollIntoView({ block: "nearest" });

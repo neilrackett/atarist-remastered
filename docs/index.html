@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; font-src 'self' file:; connect-src https://eu.i.posthog.com; form-action 'none'; base-uri 'none'">
 <title>Atari ST Remastered, by Neil Rackett</title>
-<meta name="description" content="Remaster Atari ST versions of Lemmings and Lemmings 2 in your browser, from your own disks.">
+<meta name="description" content="Remaster Lemmings, Holiday Lemmings and Lemmings 2 for the Atari ST in your browser, from your own disks.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Atari ST Remastered">
 <meta property="og:title" content="Atari ST Remastered, by Neil Rackett">
-<meta property="og:description" content="Remaster Atari ST versions of Lemmings and Lemmings 2 in your browser, from your own disks.">
+<meta property="og:description" content="Remaster Lemmings, Holiday Lemmings and Lemmings 2 for the Atari ST in your browser, from your own disks.">
 <meta property="og:url" content="https://labs.neilrackett.com/atarist-remastered/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://labs.neilrackett.com/atarist-remastered/images/og-image.jpg">
@@ -28,9 +28,10 @@
 <body>
 <nav aria-label="Windows">
 	<a href="#about" draggable="false"><img class="icon" src="images/new-program.svg" alt="" draggable="false"><span>About</span></a>
-	<a href="#lemmings" draggable="false"><img class="icon" src="images/disk-a.svg" alt="" draggable="false"><span>Lemmings</span></a>
-	<a href="#lemmings2" draggable="false"><img class="icon" src="images/disk-b.svg" alt="" draggable="false"><span>Lemmings 2</span></a>
-	<a class="hidden" href="#simcity" draggable="false"><img class="icon" src="images/disk-c.svg" alt="" draggable="false"><span>SimCity</span></a>
+	<a href="#holiday-lemmings" draggable="false"><img class="icon" src="images/disk-a.svg" alt="" draggable="false"><span>Holiday<br>Lemmings</span></a>
+	<a href="#lemmings" draggable="false"><img class="icon" src="images/disk-b.svg" alt="" draggable="false"><span>Lemmings</span></a>
+	<a href="#lemmings2" draggable="false"><img class="icon" src="images/disk-c.svg" alt="" draggable="false"><span>Lemmings 2</span></a>
+	<a class="hidden" href="#simcity" draggable="false"><img class="icon" src="images/disk-d.svg" alt="" draggable="false"><span>SimCity</span></a>
 </nav>
 <main>
 <h1>Atari ST Remastered</h1>
@@ -59,6 +60,87 @@
 	</div>
 	</section>
 	
+<section class="window" id="holiday-lemmings" aria-labelledby="holiday-lemmings-title">
+	<header>
+		<div class="gadget"><img src="images/close.svg" alt="" draggable="false"></div>
+		<div class="title">
+			<h2 id="holiday-lemmings-title">Holiday Lemmings Remastered</h2>
+		</div>
+		<div class="gadget"><img src="images/full.svg" alt="" draggable="false"></div>
+	</header>
+	<div class="info">0 bytes used in 0 items.</div>
+	<div class="view">
+		<div class="work">
+			<img class="hero" src="images/hero-holiday-lemmings.png" width="640" height="400" alt="The Holiday Lemmings menu on an ST, with lemmings in Santa hats holding up signs for Play, Quit, New Level, music and Frost" draggable="false">
+			<p>Drop your disks here to bring the Amiga's Christmas Lemmings to your ST!</p>
+			<p>Every level of Xmas Lemmings and Holiday Lemmings, with the snow, the Santa suits, the Amiga's menus and, on your STE, TT or Falcon, its sound effects. The music is the ST's own.</p>
+
+			<ul class="disks">
+				<li data-slot="st">
+					<img class="icon" src="images/disk-a.svg" alt="" draggable="false">
+					<div><strong>Atari ST disk</strong> <span class="dim">The original Lemmings, in the Replicants / ST Amigos version, as an .st image</span></div>
+				</li>
+			</ul>
+			<p>You also need at least one of these Amiga disks, as .adf or .ipf images. Add more and you get all of their levels in one game, 72 with the lot.</p>
+			<ul class="disks">
+				<li data-slot="xmas1991" data-any>
+					<img class="icon" src="images/disk-b.svg" alt="" draggable="false">
+					<div><strong>Xmas Lemmings 1991</strong> <span class="dim">4 levels</span></div>
+				</li>
+				<li data-slot="xmas1992" data-any>
+					<img class="icon" src="images/disk-b.svg" alt="" draggable="false">
+					<div><strong>Xmas Lemmings 1992</strong> <span class="dim">4 levels</span></div>
+				</li>
+				<li data-slot="holiday1993" data-any>
+					<img class="icon" src="images/disk-b.svg" alt="" draggable="false">
+					<div><strong>Holiday Lemmings 1993</strong> <span class="dim">32 levels</span></div>
+				</li>
+				<li data-slot="holiday1994" data-any>
+					<img class="icon" src="images/disk-b.svg" alt="" draggable="false">
+					<div><strong>Holiday Lemmings 1994</strong> <span class="dim">64 levels, with the 32 from 1993</span></div>
+				</li>
+			</ul>
+
+			<div class="pick" hidden>
+				<button class="button" type="button">Choose files...</button>
+				<input type="file" multiple hidden>
+			</div>
+			<noscript>
+				<p>This page needs JavaScript, because it's your browser that does the work.</p>
+			</noscript>
+
+			<div class="messages" role="status"></div>
+
+			<div class="result" hidden>
+				<h3 tabindex="-1">Your new version is ready</h3>
+				<p class="made"></p>
+				<div class="downloads">
+					<div>
+						<img class="icon" src="images/disk-a.svg" alt="" draggable="false">
+						<a class="button main" data-file="floppy" download="XMASLEMM.ST">Download floppy image</a>
+						<p class="dim">Put XMASLEMM.ST on a Gotek or in an emulator and boot from it. Needs 1MB of memory.</p>
+					</div>
+					<div>
+						<img class="icon" src="images/disk-c.svg" alt="" draggable="false">
+						<a class="button main" data-file="zip" download="XMASLEMM.zip">Download hard disk folder</a>
+						<p class="dim">Unzip it, copy the folder to your hard disk and run LEMMINGS.PRG. Needs 2MB of memory.</p>
+					</div>
+				</div>
+				<footer>Quit, on the game's menu, takes you back to the desktop.</footer>
+			</div>
+		</div>
+		<div class="vbar" aria-hidden="true">
+			<div class="gadget"><img src="images/up.svg" alt="" draggable="false"></div>
+			<div class="gadget"><img src="images/down.svg" alt="" draggable="false"></div>
+		</div>
+	</div>
+	<div class="hbar" aria-hidden="true">
+		<div class="gadget"><img src="images/left.svg" alt="" draggable="false"></div>
+		<div class="gadget"><img src="images/right.svg" alt="" draggable="false"></div>
+		<div class="gadget"><img src="images/size.svg" alt="" draggable="false"></div>
+	</div>
+</section>
+
 	<section class="window" id="lemmings" aria-labelledby="lemmings-title">
 		<header>
 			<div class="gadget"><img src="images/close.svg" alt="" draggable="false"></div>
@@ -246,6 +328,9 @@
 <script src="shared.js"></script>
 <script src="lemmings/launcher.js"></script>
 <script src="lemmings/lemmings.js"></script>
+<script src="holiday-lemmings/launcher.js"></script>
+<script src="holiday-lemmings/menu.js"></script>
+<script src="holiday-lemmings/holiday-lemmings.js"></script>
 <script src="lemmings2/launcher.js"></script>
 <script src="lemmings2/lemmings2.js"></script>
 <script src="simcity/patches.js"></script>
