@@ -59,6 +59,7 @@
 		return sounds;
 	}
 
+	// Where each sound is, its size and its rate, in the order of S_* in src/lemmings/lemmhd.s
 	const SAMPLES = [
 		["FullFX", 3, 8868, 5872],
 		["BasicFX", 0, 4092, 7389],
@@ -217,6 +218,7 @@
 		return to === 0 ? out.subarray(28, 28 + view(out).getUint32(2)) : null;
 	}
 
+	// What src/lemmings/lemmhd.s has at blob, where the crack's launcher goes
 	const MARKER = "CRACK LAUNCHER GOES HERE";
 	const LAUNCHER_CRC = 0x3f31666c;
 	const GAME_CRC = 0x8036a449;

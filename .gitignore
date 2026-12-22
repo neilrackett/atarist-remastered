@@ -1,4 +1,6 @@
-dist/
 tmp/
 .DS_Store
 build/
+__pycache__/
+# the games' own files, which the builds in src read
+src/*/disk/
