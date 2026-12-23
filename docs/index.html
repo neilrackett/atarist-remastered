@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; font-src 'self' file:; connect-src https://eu.i.posthog.com; form-action 'none'; base-uri 'none'">
 <title>Atari ST Remastered, by Neil Rackett</title>
-<meta name="description" content="Remaster Atari ST versions of Lemmings and Lemmings 2 in your browser, from your own disks.">
+<meta name="description" content="Remaster Atari ST versions of Lemmings, Holiday Lemmings and Lemmings 2 in your browser, from your own disks.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Atari ST Remastered">
 <meta property="og:title" content="Atari ST Remastered, by Neil Rackett">
-<meta property="og:description" content="Remaster Atari ST versions of Lemmings and Lemmings 2 in your browser, from your own disks.">
+<meta property="og:description" content="Remaster Atari ST versions of Lemmings, Holiday Lemmings and Lemmings 2 in your browser, from your own disks.">
 <meta property="og:url" content="https://labs.neilrackett.com/atarist-remastered/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://labs.neilrackett.com/atarist-remastered/images/og-image.jpg">
@@ -28,10 +28,10 @@
 <body>
 <nav aria-label="Windows">
 	<a href="#about" draggable="false"><img class="icon" src="images/new-program.svg" alt="" draggable="false"><span>About</span></a>
-	<a class="hidden" href="#holiday-lemmings" draggable="false"><img class="icon" src="images/disk-d.svg" alt="" draggable="false"><span>Holiday<br>Lemmings</span></a>
-	<a href="#lemmings" draggable="false"><img class="icon" src="images/disk-a.svg" alt="" draggable="false"><span>Lemmings</span></a>
-	<a href="#lemmings2" draggable="false"><img class="icon" src="images/disk-b.svg" alt="" draggable="false"><span>Lemmings 2</span></a>
-	<a class="hidden" href="#simcity" draggable="false"><img class="icon" src="images/disk-c.svg" alt="" draggable="false"><span>SimCity</span></a>
+	<a href="#holiday-lemmings" draggable="false"><img class="icon" src="images/disk-a.svg" alt="" draggable="false"><span>Holiday<br>Lemmings</span></a>
+	<a href="#lemmings" draggable="false"><img class="icon" src="images/disk-b.svg" alt="" draggable="false"><span>Lemmings</span></a>
+	<a href="#lemmings2" draggable="false"><img class="icon" src="images/disk-c.svg" alt="" draggable="false"><span>Lemmings 2</span></a>
+	<a class="hidden" href="#simcity" draggable="false"><img class="icon" src="images/disk-d.svg" alt="" draggable="false"><span>SimCity</span></a>
 </nav>
 <main>
 <h1>Atari ST Remastered</h1>
@@ -45,23 +45,23 @@
 	</div>
 </section>
 
-<section class="window hidden" id="holiday-lemmings" aria-labelledby="holiday-lemmings-title">
+<section class="window" id="holiday-lemmings" aria-labelledby="holiday-lemmings-title">
 	<header>
 		<h2 id="holiday-lemmings-title">Holiday Lemmings Remastered</h2>
 	</header>
 	<div class="info">0 bytes used in 0 items.</div>
 	<div class="work">
 		<img class="hero" src="images/hero-holiday-lemmings.png" width="640" height="400" alt="The Holiday Lemmings menu on an ST, with lemmings in Santa hats holding up signs for Play, Quit, New Level, music and Frost" draggable="false">
-		<p>Drop your disks here to bring the Amiga's Christmas Lemmings to your ST!</p>
-		<p>Every level of Xmas Lemmings and Holiday Lemmings, with the snow, the Santa suits, the Amiga's menus and, on your STE, TT or Falcon, its sound effects. The Christmas music is there too, arranged for the ST's sound chip.</p>
+		<p>Drop your disks here to bring Christmas Lemmings to your Atari ST!</p>
+		<p>Over 30 years late, but it's finally arrived: every level of Xmas and Holiday Lemmings, with snow, Santa suits, seasonal menus, all the Christmas music and (if you have an STE, TT or Falcon) all of the original sound effects too.</p>
 
 		<ul class="disks">
 			<li data-slot="st">
 				<img class="icon" src="images/disk-a.svg" alt="" draggable="false">
-				<div><strong>Atari ST disk</strong> <span class="dim">The original Lemmings, in the Replicants / ST Amigos version, as an .st image</span></div>
+				<div><strong>Atari ST disk</strong> <span class="dim">The original Lemmings (The Replicants / ST Amigos version) as an .ST disk image</span></div>
 			</li>
 		</ul>
-		<p>You also need at least one of these Amiga disks, as .adf or .ipf images. Add more and you get all of their levels in one game, 72 with the lot.</p>
+		<p>You'll need at least one of these Amiga disks, as .ADF or .IPF disk images. Add more and you get all of their levels in one game, that's up to 72 levels your ST has never seen before!</p>
 		<ul class="disks">
 			<li data-slot="xmas1991" data-any>
 				<img class="icon" src="images/disk-b.svg" alt="" draggable="false">
@@ -121,11 +121,11 @@
 		<ul class="disks">
 			<li data-slot="st">
 				<img class="icon" src="images/disk-a.svg" alt="" draggable="false">
-				<div><strong>Atari ST disk</strong> <span class="dim">The Replicants / ST Amigos version, as an .st image</span></div>
+				<div><strong>Atari ST disk</strong> <span class="dim">The Replicants / ST Amigos version, as an .ST image</span></div>
 			</li>
 			<li data-slot="amiga">
 				<img class="icon" src="images/disk-b.svg" alt="" draggable="false">
-				<div><strong>Amiga disk 2</strong> <span class="dim">The original Lemmings, as an .ipf image</span></div>
+				<div><strong>Amiga disk 2</strong> <span class="dim">The original Lemmings, as an .IPF image</span></div>
 			</li>
 		</ul>
 
@@ -210,7 +210,7 @@
 		<ul class="disks">
 			<li data-slot="st">
 				<img class="icon" src="images/disk-a.svg" alt="" draggable="false">
-				<div><strong>Atari ST disk</strong> <span class="dim">The 1989 Maxis version, as an .st image</span></div>
+				<div><strong>Atari ST disk</strong> <span class="dim">The 1989 Maxis version, as an .ST image</span></div>
 			</li>
 		</ul>
 

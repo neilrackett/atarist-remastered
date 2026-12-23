@@ -384,7 +384,7 @@
 	}
 
 	games["holiday-lemmings"] = {
-		needs: "Holiday Lemmings needs the Replicants / ST Amigos disk of Lemmings, as an .st image, and any of the Amiga's Christmas and Holiday Lemmings disks, as .adf or .ipf images.",
+		needs: "Holiday Lemmings needs the Replicants / ST Amigos disk of Lemmings, as an .ST image, and any of the Amiga's Christmas and Holiday Lemmings disks, as .ADF or .IPF images.",
 		file: identifyAmiga,
 		disk: identifySt,
 		build,

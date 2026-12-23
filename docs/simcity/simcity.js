@@ -89,7 +89,7 @@
 	}
 
 	games.simcity = {
-		needs: "SimCity needs the 1989 Maxis disk, as an .st image.",
+		needs: "SimCity needs the 1989 Maxis disk, as an .ST image.",
 		disk: identify,
 		build,
 	};

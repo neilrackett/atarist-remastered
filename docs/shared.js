@@ -260,7 +260,7 @@ globalThis.Remastered = (() => {
 		if (start.startsWith("PK")) throw new DiskError("This is a zip. Unzip it and drop what's inside.");
 		if (start.startsWith("RSY\0")) throw no("This is an STX image, which this page can't read.");
 		if (start.startsWith("HXC")) throw no("This is an HFE image, which this page can't read.");
-		if (b[0] === 0x0e && b[1] === 0x0f) throw new DiskError("This is an MSA image. Convert it to .st first.");
+		if (b[0] === 0x0e && b[1] === 0x0f) throw new DiskError("This is an MSA image. Convert it to .ST first.");
 		const files = readStDisk(b);
 		if (files) {
 			const disk = ask("disk", files);

@@ -278,7 +278,7 @@
 	}
 
 	games.lemmings = {
-		needs: "Lemmings needs the Replicants / ST Amigos disk, as an .st image, and disk 2 of the Amiga version, as an .ipf image.",
+		needs: "Lemmings needs the Replicants / ST Amigos disk, as an .ST image, and disk 2 of the Amiga version, as an .IPF image.",
 		file: b => ascii(b, 0, 4) === "CAPS" ? identifyAmiga(b) : null,
 		disk: identifySt,
 		build,
