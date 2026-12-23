@@ -69,6 +69,8 @@ nav .selected .icon { filter: var(--selected); }
 }
 
 .window {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 18px;
 	max-width: 720px;
 	margin: 0 auto;
 	margin-left: max(0px, round(down, 50% - 360px, 1px));
@@ -112,37 +114,58 @@ img {
 		image-rendering: pixelated;
 	}
 }
-.gadget { flex: none; width: 17px; height: 17px; }
+header, .info, .window::after { grid-column: 1 / -1; }
 header, .info { display: flex; border-bottom: 1px solid var(--ink); line-height: 16px; }
-.title {
-	flex: 1;
-	min-width: 0;
-	height: 17px;
-	margin: 0 1px;
-	border: solid var(--ink);
-	border-width: 0 1px;
-	overflow: clip;
-	/* Leaves an even width, so that a centred title starts on a whole pixel */
-	padding: 0 mod(100%, 1px) 0 round(down, mod(100%, 2px), 1px);
-	background: conic-gradient(from 90deg at 1px 1px, var(--ink) 25%, var(--paper) 0) 0 0 / 2px 2px;
-	text-align: center;
-}
-header .gadget:first-child { box-shadow: 1px 0 var(--ink); }
-header .gadget:last-child { box-shadow: -1px 0 var(--ink); }
+header { background: conic-gradient(from 90deg at 1px 1px, var(--ink) 25%, var(--paper) 0) 1px 0 / 2px 2px; }
 h2 {
-	width: max-content;
+	min-width: 0;
 	height: 17px;
 	margin: 0 auto;
 	padding: 1px 8px 0;
+	overflow: clip;
 	background: var(--paper);
 	font: inherit;
 	white-space: nowrap;
 }
+
+/* The rest of a window's frame: the gadgets either side of its title, then the
+   scroll bars. They're black on white, and --plain makes them ink on paper. */
+header::before, header::after, .window::before, .window::after {
+	--line: linear-gradient(#000 0 0);
+	content: "";
+	border: 0 solid #000;
+	background: #fff no-repeat;
+	filter: var(--plain);
+}
+header::before, header::after { flex: none; width: 17px; }
+/* The margins leave an even width, so that a centred title starts on a whole pixel */
+header::before {
+	margin-right: round(down, mod(100%, 2px), 1px);
+	border-right-width: 2px;
+	background-image: url(images/close.svg);
+}
+header::after {
+	margin-left: mod(100%, 1px);
+	border-left-width: 2px;
+	background-image: url(images/full.svg);
+}
+.window::before {
+	order: 1;
+	border-left-width: 1px;
+	background-image: url(images/up.svg), var(--line), var(--line), url(images/down.svg);
+	background-position: 0 0, 0 17px, left bottom 17px, 0 100%;
+	background-size: auto, 100% 1px, 100% 1px, auto;
+}
+.window::after {
+	order: 2;
+	height: 17px;
+	border-top-width: 1px;
+	background-image: url(images/left.svg), var(--line), var(--line), url(images/right.svg), var(--line), url(images/size.svg);
+	background-position: 0 0, 17px 0, right 35px top, right 18px top, right 17px top, 100% 0;
+	background-size: auto, 1px 100%, 1px 100%, auto, 1px 100%, auto;
+}
 .info { padding: 1px 8px 0; }
-.view { display: flex; }
 .work {
-	flex: 1;
-	min-width: 0;
 	padding: 12px;
 }
 
@@ -169,14 +192,6 @@ h2 {
 	}
 	.window { margin-left: 0; }
 }
-.vbar, .hbar { display: flex; }
-.vbar { flex: none; flex-direction: column; justify-content: space-between; width: 18px; border-left: 1px solid var(--ink); }
-.vbar .gadget:first-child { height: 18px; border-bottom: 1px solid var(--ink); }
-.vbar .gadget:last-child { height: 18px; border-top: 1px solid var(--ink); }
-.hbar { border-top: 1px solid var(--ink); }
-.hbar .gadget:first-child { width: 18px; border-right: 1px solid var(--ink); }
-.hbar .gadget:not(:first-child) { width: 18px; border-left: 1px solid var(--ink); }
-.hbar .gadget:nth-child(2) { margin-left: auto; }
 
 p { margin: 0 0 16px; max-width: 80ch; }
 h3,
