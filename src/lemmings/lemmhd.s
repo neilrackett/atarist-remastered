@@ -2057,10 +2057,11 @@ smp_prio:
 
 banner:
 	ifd	HOLIDAY
-	dc.b	27,"E","Holiday Lemmings (STE Enhanced)",13,10,13,10
+	dc.b	27,"E","Holiday Lemmings (STE Enhanced)",13,10
 	else
-	dc.b	27,"E","Lemmings (STE Enhanced)",13,10,13,10
+	dc.b	27,"E","Lemmings (STE Enhanced)",13,10
 	endc
+	dc.b	"neilrackett.com/atarist",13,10,13,10
 	dc.b	"Loading game files into RAM...",13,10,0
 m_bar:	dc.b	27,"f",27,"j",27,"p"	; cursor off and saved, the empty bar,
 	dcb.b	BARW,' '		; then back to its start
