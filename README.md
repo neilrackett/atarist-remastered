@@ -4,12 +4,12 @@
 
 A collection of classic Atari ST games remastered by [Neil Rackett](https://neilrackett.com/atarist) to add new sounds, make them faster, prettier, hard drive installable and generally better all around.
 
-| Game             | What's new                                                         | Notes        |
-| ---------------- | ------------------------------------------------------------------ | ------------ |
-| Holiday Lemmings | The Amiga's Xmas and Holiday Lemmings on an ST, up to 72 levels    | Coming soon! |
-| Lemmings         | The Amiga's sound effects on an STE, and runs from your hard drive |              |
-| Lemmings 2       | TT medium resolution, so you see up to four times as much          |              |
-| SimCity          | Any screen mode with 16 or more colours, on a TT or Falcon too     | Coming soon! |
+| Game             | What's new                                                                                 | Notes        |
+| ---------------- | ------------------------------------------------------------------------------------------ | ------------ |
+| Holiday Lemmings | Up to 72 levels of Xmas and Holiday Lemmings finally make their way from Amiga to Atari ST | Coming soon! |
+| Lemmings         | The Amiga's sound effects on an STE, and runs from your hard drive                         |              |
+| Lemmings 2       | TT medium resolution, so you see up to four times as much of your Tribe                    |              |
+| SimCity          | Any screen mode with 16 or more colours, on a TT or Falcon too                             | Coming soon! |
 
 ## Making them in your browser
 
