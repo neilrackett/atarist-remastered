@@ -311,6 +311,21 @@ a { color: inherit; text-underline-offset: 2px; }
 .downloads .button::after { content: ""; position: absolute; inset: 0; }
 .downloads > div:hover .icon { filter: var(--selected); }
 .downloads p { margin: 0; }
+
+.links {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+}
+.links > a { min-width: 0; }
+.links img { max-width: 100%; height: auto; }
+.links p {
+	flex: none;
+	line-height: 24px;
+	text-align: right;
+}
+
 [hidden], .hidden { display: none !important; }
 
 footer {
