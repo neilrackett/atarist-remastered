@@ -314,14 +314,15 @@ a { color: inherit; text-underline-offset: 2px; }
 
 .links {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
-	gap: 16px;
+	gap: 12px 16px;
 }
-.links > a { min-width: 0; }
+.links > a { flex: 1 1 68px; max-width: 136px; }
 .links img { max-width: 100%; height: auto; }
 .links p {
-	flex: none;
+	margin-left: auto;
 	line-height: 24px;
 	text-align: right;
 }
